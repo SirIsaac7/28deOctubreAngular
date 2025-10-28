@@ -1,0 +1,123 @@
+/* Variables (opcional, pero buena práctica) */
+$color-primario: #007bff; 
+$color-secundario: #6c757d;
+$color-exito: #28a745; 
+$color-peligro: #dc3545; 
+$color-borde: #dee2e6;
+$espaciado-base: 10px;
+
+.contenedor-lista {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: $espaciado-base * 2;
+    border: 1px solid $color-borde;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+    h2 {
+        text-align: center;
+        color: $color-primario;
+        margin-bottom: $espaciado-base * 2;
+        border-bottom: 2px solid $color-primario;
+        padding-bottom: $espaciado-base;
+    }
+}
+
+.lista-vacia {
+    text-align: center;
+    color: $color-secundario;
+    padding: $espaciado-base * 3;
+    font-style: italic;
+    border: 1px dashed $color-borde;
+    border-radius: 4px;
+}
+
+.lista-palabras {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.item-palabra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $espaciado-base;
+    border-bottom: 1px solid $color-borde;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &:hover {
+        background-color: lighten($color-borde, 5%);
+    }
+
+    .numero {
+        font-weight: bold;
+        color: $color-secundario;
+        margin-right: $espaciado-base;
+        min-width: 20px;
+        text-align: right;
+    }
+
+    .texto {
+        flex-grow: 1;
+        margin-right: $espaciado-base;
+        font-size: 1.1em;
+    }
+
+    .input-editar {
+        flex-grow: 1;
+        padding: 5px;
+        border: 1px solid $color-primario;
+        border-radius: 4px;
+        margin-right: $espaciado-base;
+    }
+
+    button {
+        padding: 5px 10px;
+        margin-left: 5px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background-color 0.2s;
+    }
+
+    .btn-editar {
+        background-color: $color-primario;
+        color: white;
+
+        &:hover {
+            background-color: darken($color-primario, 10%);
+        }
+    }
+
+    .btn-eliminar {
+        background-color: $color-peligro;
+        color: white;
+
+        &:hover {
+            background-color: darken($color-peligro, 10%);
+        }
+    }
+
+    .btn-guardar {
+        background-color: $color-exito;
+        color: white;
+
+        &:hover {
+            background-color: darken($color-exito, 10%);
+        }
+    }
+
+    .btn-cancelar {
+        background-color: $color-secundario;
+        color: white;
+
+        &:hover {
+            background-color: darken($color-secundario, 10%);
+        }
+    }
+}

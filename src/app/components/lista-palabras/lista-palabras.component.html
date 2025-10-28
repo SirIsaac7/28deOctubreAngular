@@ -1,0 +1,26 @@
+<div class="contenedor-lista">
+    <h2>
+        Lista de Palabras
+    </h2>
+    <div *ngIf="palabras.length === 0" class="lista-vacia">
+        No hay palabras
+    </div>
+    <ul class="lista-palabras" *ngIf="palabras.length > 0">
+        <li *ngFor="let palabra of palabras; let i = index" class="item-palabra">
+            <span class="numero">{{ i + 1 }}.</span>
+
+            <ng-container *ngIf="editingIndex !== i; else editTpl">
+                <span class="texto">{{ palabra }}</span>
+                <button class="btn-editar" (click)="startEdit(i, palabra)">Editar</button>
+                <button class="btn-eliminar" (click)="delete(i)">Eliminar</button>
+            </ng-container>
+
+            <ng-template #editTpl>
+                <input type="text" [(ngModel)]="editText" class="input-editar" />
+                <button class="btn-guardar" (click)="saveEdit(i)">Guardar</button>
+                <button class="btn-cancelar" (click)="cancelEdit()">Cancelar</button>
+            </ng-template>
+
+        </li>
+    </ul>
+</div>
